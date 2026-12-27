@@ -6,6 +6,8 @@
 
 
 
+\- \*\*GitHub Repository:\*\* \[dcit201-assignment1-java-22481847](https://github.com/DevVortex-can/dcit201-assignment1-java-22481847)
+
 \- \*\*Student Name:\*\* Frank Atsu Zuh
 
 \- \*\*Student ID:\*\* 22481847
@@ -162,6 +164,36 @@ Wallet 2 transactions: 1
 
 ```
 
+\### Explanation of Encapsulation
+
+
+
+The class does not provide a setBalance() method because the balance
+
+must only be changed through controlled operations such as deposit(),
+
+withdraw() and transfer(). These methods enforce the wallet's rules
+
+and prevent unauthorised changes to the balance.
+
+
+
+The class also does not provide a getPin() method because the PIN is
+
+sensitive information and should not be accessible from outside the
+
+class. Exposing it could compromise the security of the wallet.
+
+
+
+If balance were public, other classes could change it directly without
+
+following the wallet's rules. For example, someone could assign a
+
+negative balance or increase the balance without making a deposit.
+
+This would violate data integrity.
+
 
 
 \## 4. Question 2 – Inheritance
@@ -225,6 +257,28 @@ overridden method is final
 
 
 This demonstrates that a method declared `final` cannot be overridden by a subclass.
+
+\### Vehicle Class Hierarchy
+
+
+
+Vehicle
+
+├── Trotro
+
+├── Taxi
+
+└── IntercityBus
+
+&#x20;   └── VipBus
+
+
+
+The Vehicle class is the parent class of Trotro, Taxi and
+
+IntercityBus. VipBus extends IntercityBus and inherits its
+
+properties and methods.
 
 
 
@@ -348,6 +402,38 @@ Akosua is on a fixed amount.
 
 ```
 
+\### Explanation of Polymorphism
+
+
+
+Compile-time polymorphism is demonstrated through method
+
+overloading in the calculateBonus() method. The Payroll class
+
+contains two versions of this method: one accepts an Employee
+
+object, while the other accepts an Employee object and a percentage.
+
+
+
+Runtime polymorphism is demonstrated through method overriding.
+
+The subclasses provide their own implementations of methods such
+
+as calculatePay() and getRole().
+
+
+
+Although the employees are stored in an Employee\[] array, each
+
+object retains its actual subclass type. Java's dynamic method
+
+dispatch calls the appropriate overridden method at runtime.
+
+This allows each employee to display the correct role and calculate
+
+pay according to their specific implementation.
+
 
 
 \## 6. Question 4 – Abstraction
@@ -457,6 +543,38 @@ SMS scheduled for 2026-12-26 08:00 to 0559876543
 Email scheduled for 2026-12-26 08:00 to student@gmail.com
 
 ```
+
+\### Explanation of Abstraction
+
+
+
+Notification is an abstract class because it provides common
+
+properties and methods shared by all notification types, including
+
+the recipient, message and send() method. It also declares abstract
+
+methods that its subclasses must implement according to their
+
+specific notification channels.
+
+
+
+Schedulable is an interface because it defines a common capability
+
+that different notification classes can implement. It declares the
+
+schedule() method without requiring the implementing classes to
+
+share a common scheduling implementation.
+
+
+
+SMS and Email notifications implement Schedulable, while Push
+
+notifications do not because they are not required to support
+
+scheduling.
 
 
 
